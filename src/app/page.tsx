@@ -1,102 +1,56 @@
-import Image from "next/image";
+import Link from "next/link";
 
-export default function Home() {
+export default async function Home({searchParams}: {searchParams: Promise<{filter: string}>}) {
+
+  const params = await searchParams;
+
+  const data = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/v1`)
+    .then(res => res.json())
+
   return (
     <div className="grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20 font-[family-name:var(--font-geist-sans)]">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="list-inside list-decimal text-sm/6 text-center sm:text-left font-[family-name:var(--font-geist-mono)]">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] px-1 py-0.5 rounded font-[family-name:var(--font-geist-mono)] font-semibold">
-              src/app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
-
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+      <main className="flex flex-col row-start-2 items-center sm:items-start">
+        <h1 className="text-4xl font-bold mb-0">Golden Geese are here to help</h1>
+        <div className="text-xs font-gray-500">
+          <p>
+            *helping with color accessibility
+          </p>
+        </div>
+        <div className="mt-4 flex flex-row gap-4">
+          <form>
+            <input className="border border-gray-200 rounded-lg p-2" type="text" name="filter"placeholder="Lunch Criteria" />
+            <button type="submit"className="border border-gray-200 rounded-lg p-2">Optimize Color</button>
+          </form>
+        </div>
+        <div className="flex flex-row gap-12 flex-wrap">
+          {data?.map((person: any) => (
+            <div className="mt-16 p-4 border border-gray-200 rounded-lg" key={person.id}>
+              <h2>{person.name}</h2>
+              <p><i>{person.role}</i></p>
+              <div className="mt-4">
+                <h3 className="font-bold">Topics</h3>
+                {person.topics.map((topic: any) => (
+                  <div key={topic.name} className="flex flex-row gap-4 justify-between">
+                    <p>{topic.name}</p>
+                    <p>{topic.rating}</p>
+                  </div>
+                ))}
+              </div>
+              <div className="mt-4">
+                <h3 className="font-bold">Foods</h3>
+                {person.foods.map((food: any) => (
+                  <div key={food.name} className="flex flex-row gap-4 justify-between">
+                    <p>{food.name}</p>
+                    <p>{food.rating}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          ))}
         </div>
       </main>
       <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
+        <Link href="https://www.bing.com/images/search?view=detailV2&ccid=Yj9U3pKR&id=07992639D951EDD90D282C7DB03AF4AF55CF77E8&thid=OIP.Yj9U3pKRPbyzb8DCj2R4DgHaFc&mediaurl=https%3A%2F%2Fwww.publicdomainpictures.net%2Fpictures%2F220000%2Fvelka%2Fgeese-1494901632CvY.jpg&cdnurl=https%3A%2F%2Fth.bing.com%2Fth%2Fid%2FR.623f54de92913dbcb36fc0c28f64780e%3Frik%3D6HfPVa%252f0OrB9LA%26pid%3DImgRaw%26r%3D0&exph=1412&expw=1920&q=picture+of+geese&FORM=IRPRST&ck=02E21A5344FC0D746D99535DFFB781C9&selectedIndex=3&itb=0&adlt=STRICT&cw=1721&ch=859&ajaxhist=0&ajaxserp=0">Geese</Link>
       </footer>
     </div>
   );

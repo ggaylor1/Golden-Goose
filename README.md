@@ -2,7 +2,14 @@ This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-
 
 ## Getting Started
 
-First, run the development server:
+Windows ppl:
+Unzip the folder into your C drive. Open up a command prompt and navigate to C:\Golden Geese .
+Run the command pnpm install
+Run pnpm dev
+If either of these commands fail, copy and paste into sidekick to handle errors and follow their suggested instructions. 
+
+
+Ways to run the development server:
 
 ```bash
 npm run dev
@@ -16,21 +23,11 @@ bun dev
 
 Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Golden Geese
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+You'll see that there isn't much in this repo at the moment. We have a home page in /src/app/page.tsx that returns some slow data from a web request.
 
-## Learn More
+Come prepared to run this application on your laptop and work with us on implementing new features based on the provided data set in (/src/app/api/data.json). 
 
-To learn more about Next.js, take a look at the following resources:
+To prepare, make sure this repo can run successfully on your machine and you have the project loaded in the editor of your choice.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
